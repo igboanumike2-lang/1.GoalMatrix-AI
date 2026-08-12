@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GoalMatrix AI - Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #16a34a);
+            color: white;
+        }
+
+        .profile-page {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-card h1 {
+            margin-bottom: 25px;
+        }
+
+        .profile-image-container {
+            margin-bottom: 20px;
+        }
+
+        #profileImage {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2563eb;
+            background: #1e293b;
+        }
+
+        .upload-label {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .upload-label:hover {
+            background: #16a34a;
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        .remove-btn {
+            margin-top: 12px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #b91c1c;
+        }
+
+        .profile-info {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .profile-info label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            color: #93c5fd;
+            font-weight: bold;
+        }
+
+        .profile-info input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #1e293b;
+            color: white;
+        }
+
+        .save-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #16a34a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #15803d;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-page">
+
+        <div class="profile-card">
+
+            <h1>👤 My Profile</h1>
+
+            <!-- PROFILE PICTURE -->
+
+            <div class="profile-image-container">
+
+                <img id="profileImage" src="https://via.placeholder.com/150" alt="Profile Picture">
+
+                <br>
+
+                <label for="imageUpload" class="upload-label">
+                    📷 Choose Profile Picture
+                </label>
+
+                <input type="file" id="imageUpload" accept="image/*">
+
+                <br>
+
+                <button type="button" class="remove-btn" id="removeImageBtn">
+                    🗑️ Remove Picture
+                </button>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="profile-info">
+
+                <label for="profileName">
+                    Full Name
+                </label>
+
+                <input type="text" id="profileName" placeholder="Enter your name">
+
+
+                <label for="profileEmail">
+                    Email
+                </label>
+
+                <input type="email" id="profileEmail" placeholder="Enter your email">
+
+
+                <label for="profilePhone">
+                    Phone Number
+                </label>
+
+                <input type="tel" id="profilePhone" placeholder="Enter your phone number">
+
+
+                <button type="button" class="save-btn" id="saveProfileBtn">
+                    💾 Save Profile
+                </button>
+
+            </div>
+
+
+            <a href="dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const imageUpload =
+            document.getElementById("imageUpload");
+
+        const profileImage =
+            document.getElementById("profileImage");
+
+        const removeImageBtn =
+            document.getElementById("removeImageBtn");
+
+        const saveProfileBtn =
+            document.getElementById("saveProfileBtn");
+
+
+        // =========================================
+        // LOAD SAVED PROFILE PICTURE
+        // =========================================
+
+        const savedImage =
+            localStorage.getItem("goalMatrixProfileImage");
+
+        if (savedImage) {
+
+            profileImage.src = savedImage;
+
+        }
+
+
+        // =========================================
+        // CHOOSE PROFILE PICTURE
+        // =========================================
+
+        imageUpload.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please choose an image file.");
+
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                const imageData =
+                    event.target.result;
+
+                profileImage.src =
+                    imageData;
+
+                localStorage.setItem(
+                    "goalMatrixProfileImage",
+                    imageData
+                );
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+
+        // =========================================
+        // REMOVE PROFILE PICTURE
+        // =========================================
+
+        removeImageBtn.addEventListener(
+            "click",
+            function () {
+
+                localStorage.removeItem(
+                    "goalMatrixProfileImage"
+                );
+
+                profileImage.src =
+                    "https://via.placeholder.com/150";
+
+                imageUpload.value = "";
+
+            }
+        );
+
+
+        // =========================================
+        // SAVE PROFILE INFORMATION
+        // =========================================
+
+        saveProfileBtn.addEventListener(
+            "click",
+            function () {
+
+                const name =
+                    document.getElementById(
+                        "profileName"
+                    ).value;
+
+                const email =
+                    document.getElementById(
+                        "profileEmail"
+                    ).value;
+
+                const phone =
+                    document.getElementById(
+                        "profilePhone"
+                    ).value;
+
+
+                localStorage.setItem(
+                    "goalMatrixProfileName",
+                    name
+                );
+
+                localStorage.setItem(
+                    "goalMatrixProfileEmail",
+                    email
+                );
+
+                localStorage.setItem(
+                    "goalMatrixProfilePhone",
+                    phone
+                );
+
+
+                alert("Profile saved successfully.");
+
+            }
+        );
+
+
+        // =========================================
+        // LOAD SAVED INFORMATION
+        // =========================================
+
+        document.getElementById(
+            "profileName"
+        ).value =
+            localStorage.getItem(
+                "goalMatrixProfileName"
+            ) || "";
+
+
+        document.getElementById(
+            "profileEmail"
+        ).value =
+            localStorage.getItem(
+                "goalMatrixProfileEmail"
+            ) || "";
+
+
+        document.getElementById(
+            "profilePhone"
+        ).value =
+            localStorage.getItem(
+                "goalMatrixProfilePhone"
+            ) || "";
+
+    </script>
+
+</body>
+
+</html>

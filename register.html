@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Football Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #07142f, #123c78, #087f5b);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            padding: 18px 30px;
+            background: rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #20d66b;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #dbeafe;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #20d66b;
+        }
+
+        input::placeholder {
+            color: #b9c7d8;
+        }
+
+        select option {
+            color: #000;
+            background: white;
+        }
+
+        select optgroup {
+            color: #000;
+            background: white;
+            font-weight: bold;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #20d66b;
+            color: #07142f;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #39e77b;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 13px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #dbeafe;
+        }
+
+        .login-link a {
+            color: #62ff8c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px;
+            color: #dbeafe;
+            background: rgba(0, 0, 0, 0.30);
+        }
+
+        @media (max-width: 600px) {
+            .register-card {
+                padding: 22px;
+            }
+
+            .title h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="logo">
+            ⚽ Football <span>Analyzer</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="register-card">
+
+            <div class="title">
+                <h1>📝 Create Account</h1>
+                <p>Register to start using Football Analyzer.</p>
+            </div>
+
+            <div id="registerMessage" class="message"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="phoneNumber">
+                        Phone Number
+                    </label>
+
+                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="country">
+                        Country
+                    </label>
+
+                    <select id="country" name="country" required>
+
+                        <option value="">
+                            Select your country
+                        </option>
+
+                        <optgroup label="Africa">
+
+                            <option>Nigeria</option>
+                            <option>Ghana</option>
+                            <option>South Africa</option>
+                            <option>Egypt</option>
+                            <option>Morocco</option>
+                            <option>Algeria</option>
+                            <option>Tunisia</option>
+                            <option>Cameroon</option>
+                            <option>Senegal</option>
+                            <option>Côte d'Ivoire</option>
+                            <option>Democratic Republic of the Congo</option>
+                            <option>Kenya</option>
+                            <option>Tanzania</option>
+                            <option>Zambia</option>
+                            <option>Zimbabwe</option>
+                            <option>Uganda</option>
+                            <option>Mali</option>
+                            <option>Burkina Faso</option>
+                            <option>Guinea</option>
+                            <option>Gabon</option>
+                            <option>Benin</option>
+                            <option>Togo</option>
+                            <option>Rwanda</option>
+                            <option>Angola</option>
+                            <option>Mozambique</option>
+                            <option>Namibia</option>
+                            <option>Botswana</option>
+                            <option>Ethiopia</option>
+                            <option>Sudan</option>
+                            <option>Libya</option>
+
+                        </optgroup>
+
+                        <optgroup label="Europe">
+
+                            <option>England</option>
+                            <option>Spain</option>
+                            <option>Germany</option>
+                            <option>Italy</option>
+                            <option>France</option>
+                            <option>Portugal</option>
+                            <option>Netherlands</option>
+                            <option>Belgium</option>
+                            <option>Scotland</option>
+                            <option>Turkey</option>
+                            <option>Greece</option>
+                            <option>Austria</option>
+                            <option>Switzerland</option>
+                            <option>Ukraine</option>
+                            <option>Denmark</option>
+                            <option>Sweden</option>
+                            <option>Norway</option>
+                            <option>Poland</option>
+                            <option>Czech Republic</option>
+                            <option>Croatia</option>
+                            <option>Serbia</option>
+                            <option>Romania</option>
+                            <option>Russia</option>
+                            <option>Hungary</option>
+                            <option>Scotland</option>
+                            <option>Ireland</option>
+                            <option>Wales</option>
+                            <option>Finland</option>
+                            <option>Slovakia</option>
+                            <option>Slovenia</option>
+                            <option>Bulgaria</option>
+                            <option>Cyprus</option>
+
+                        </optgroup>
+
+                        <optgroup label="South America">
+
+                            <option>Brazil</option>
+                            <option>Argentina</option>
+                            <option>Colombia</option>
+                            <option>Chile</option>
+                            <option>Uruguay</option>
+                            <option>Ecuador</option>
+                            <option>Peru</option>
+                            <option>Paraguay</option>
+                            <option>Bolivia</option>
+                            <option>Venezuela</option>
+
+                        </optgroup>
+
+                        <optgroup label="North & Central America">
+
+                            <option>United States</option>
+                            <option>Mexico</option>
+                            <option>Canada</option>
+                            <option>Costa Rica</option>
+                            <option>Panama</option>
+                            <option>Honduras</option>
+                            <option>Jamaica</option>
+                            <option>Guatemala</option>
+                            <option>El Salvador</option>
+                            <option>Haiti</option>
+
+                        </optgroup>
+
+                        <optgroup label="Asia">
+
+                            <option>Japan</option>
+                            <option>South Korea</option>
+                            <option>China</option>
+                            <option>Saudi Arabia</option>
+                            <option>Qatar</option>
+                            <option>United Arab Emirates</option>
+                            <option>Iran</option>
+                            <option>Iraq</option>
+                            <option>India</option>
+                            <option>Indonesia</option>
+                            <option>Thailand</option>
+                            <option>Malaysia</option>
+                            <option>Vietnam</option>
+                            <option>Philippines</option>
+                            <option>Singapore</option>
+                            <option>Uzbekistan</option>
+                            <option>Jordan</option>
+                            <option>Israel</option>
+
+                        </optgroup>
+
+                        <optgroup label="Oceania">
+
+                            <option>Australia</option>
+                            <option>New Zealand</option>
+                            <option>Fiji</option>
+
+                        </optgroup>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input type="password" id="confirmPassword" name="confirmPassword"
+                        placeholder="Confirm your password" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="inviteCode">
+                        Invite Code (Optional)
+                    </label>
+
+                    <input type="text" id="inviteCode" name="inviteCode" placeholder="Enter invite code">
+
+                </div>
+
+                <div class="terms">
+
+                    <input type="checkbox" id="terms" required>
+
+                    <label for="terms">
+                        I agree to the Football Analyzer
+                        terms and conditions.
+                    </label>
+
+                </div>
+
+                <button type="submit" class="register-btn">
+
+                    🚀 Create Account
+
+                </button>
+
+            </form>
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login here
+                </a>
+
+            </div>
+
+        </section>
+
+        <a href="index.html" class="back">
+
+            ← Back to Home
+
+        </a>
+
+    </main>
+
+    <footer>
+
+        © 2026 Football Analyzer.
+        All rights reserved.
+
+    </footer>
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const form =
+                    document.getElementById("registerForm");
+
+                const message =
+                    document.getElementById("registerMessage");
+
+                form.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        const fullName =
+                            document.getElementById(
+                                "fullName"
+                            ).value.trim();
+
+                        const phoneNumber =
+                            document.getElementById(
+                                "phoneNumber"
+                            ).value.trim();
+
+                        const email =
+                            document.getElementById(
+                                "email"
+                            ).value.trim();
+
+                        const country =
+                            document.getElementById(
+                                "country"
+                            ).value;
+
+                        const password =
+                            document.getElementById(
+                                "password"
+                            ).value;
+
+                        const confirmPassword =
+                            document.getElementById(
+                                "confirmPassword"
+                            ).value;
+
+                        const inviteCode =
+                            document.getElementById(
+                                "inviteCode"
+                            ).value.trim();
+
+                        if (
+                            password !==
+                            confirmPassword
+                        ) {
+
+                            message.style.display =
+                                "block";
+
+                            message.style.background =
+                                "rgba(255, 70, 70, 0.18)";
+
+                            message.style.color =
+                                "#ffb3b3";
+
+                            message.textContent =
+                                "❌ Passwords do not match.";
+
+                            return;
+                        }
+
+                        localStorage.setItem(
+                            "userName",
+                            fullName
+                        );
+
+                        localStorage.setItem(
+                            "userPhone",
+                            phoneNumber
+                        );
+
+                        localStorage.setItem(
+                            "userEmail",
+                            email
+                        );
+
+                        localStorage.setItem(
+                            "userCountry",
+                            country
+                        );
+
+                        localStorage.setItem(
+                            "userPassword",
+                            password
+                        );
+
+                        localStorage.setItem(
+                            "inviteCode",
+                            inviteCode
+                        );
+
+
+                        message.style.display =
+                            "block";
+
+                        message.style.background =
+                            "rgba(32, 214, 107, 0.18)";
+
+                        message.style.color =
+                            "#9ff5bd";
+
+                        message.textContent =
+                            "✓ Account created successfully!";
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "login.html";
+
+                            },
+                            1200
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

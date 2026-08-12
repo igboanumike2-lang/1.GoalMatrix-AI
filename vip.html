@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIP Payment - Football Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+            background: linear-gradient(135deg,
+                    #07111f,
+                    #102b55,
+                    #0b6b50);
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 18px 6%;
+            background: rgba(0, 0, 0, 0.35);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #62ff8c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1050px;
+            margin: auto;
+            padding: 45px 20px 70px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #d8e5f5;
+            font-size: 17px;
+        }
+
+        .vip-card {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .vip-card h2 {
+            color: #ffe66d;
+            margin-bottom: 12px;
+        }
+
+        .vip-price {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .vip-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .vip-list li {
+            padding: 9px 0;
+            color: #e9f5ff;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .payment-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.25s;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .payment-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .payment-card h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .payment-card p {
+            color: #d5e2ef;
+            line-height: 1.5;
+            min-height: 70px;
+        }
+
+        .payment-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #06121d;
+            background: #65ff8c;
+            transition: 0.2s;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .payment-btn:active {
+            transform: scale(0.98);
+        }
+
+        .bank-btn {
+            background: #ffd75e;
+        }
+
+        .message {
+            display: none;
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            line-height: 1.6;
+        }
+
+        .bank-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .bank-details h3 {
+            color: #ffe66d;
+            margin-bottom: 12px;
+        }
+
+        .bank-details p {
+            min-height: auto;
+            margin: 6px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 20px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #c8d6e5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .vip-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ⚽ Football <span>Analyzer</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+    </nav>
+
+    <main class="page">
+
+        <section class="hero">
+
+            <div class="hero-icon">👑</div>
+
+            <h1>VIP Membership</h1>
+
+            <p>
+                Upgrade your Football Analyzer account and unlock VIP features.
+            </p>
+
+        </section>
+
+        <section class="vip-card">
+
+            <h2>⭐ Football Analyzer VIP</h2>
+
+            <p>
+                Get access to premium football analysis, advanced predictions,
+                statistics and other VIP features.
+            </p>
+
+            <div class="vip-price">
+                ₦5,000
+            </div>
+
+            <ul class="vip-list">
+                <li>✅ Advanced match analysis</li>
+                <li>✅ Premium predictions</li>
+                <li>✅ Detailed statistics</li>
+                <li>✅ VIP football insights</li>
+                <li>✅ Premium dashboard features</li>
+            </ul>
+
+        </section>
+
+        <section>
+
+            <h2 style="margin-bottom:20px;">
+                Choose Payment Method
+            </h2>
+
+
+            <div class="payment-grid">
+
+                <div class="payment-card">
+
+                    <div class="payment-icon">💳</div>
+
+                    <h3>Paystack</h3>
+
+                    <p>
+                        Pay securely using a supported card, bank transfer
+                        or other available Paystack payment options.
+                    </p>
+
+                    <button type="button" class="payment-btn" id="paystackBtn">
+
+                        Select Paystack
+
+                    </button>
+
+                </div>
+
+                <div class="payment-card">
+
+                    <div class="payment-icon">💳</div>
+
+                    <h3>Flutterwave</h3>
+
+                    <p>
+                        Use Flutterwave for supported cards, bank transfer
+                        and other available payment options.
+                    </p>
+
+                    <button type="button" class="payment-btn" id="flutterwaveBtn">
+
+                        Select Flutterwave
+
+                    </button>
+
+                </div>
+
+                <div class="payment-card">
+
+                    <div class="payment-icon">🏦</div>
+
+                    <h3>Bank Transfer</h3>
+
+                    <p>
+                        Select bank transfer to view the account information
+                        for your VIP payment.
+                    </p>
+
+                    <button type="button" class="payment-btn bank-btn" id="bankTransferBtn">
+
+                        Select Bank Transfer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="paymentMessage" class="message">
+            </div>
+
+            <div id="bankDetails" class="bank-details">
+
+                <h3>🏦 Bank Transfer Details</h3>
+
+                <p>
+                    <strong>Bank:</strong>
+                    Your Bank Name
+                </p>
+
+                <p>
+                    <strong>Account Name:</strong>
+                    Football Analyzer
+                </p>
+
+                <p>
+                    <strong>Account Number:</strong>
+                    0000000000
+                </p>
+
+                <p style="margin-top:15px;">
+                    After making the transfer, keep your payment receipt
+                    and contact the administrator for VIP activation.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <a href="dashboard.html" class="back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </main>
+
+    <footer>
+        © 2026 Football Analyzer. All rights reserved.
+    </footer>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const paystackBtn =
+                document.getElementById("paystackBtn");
+
+            const flutterwaveBtn =
+                document.getElementById("flutterwaveBtn");
+
+            const bankTransferBtn =
+                document.getElementById("bankTransferBtn");
+
+            const paymentMessage =
+                document.getElementById("paymentMessage");
+
+            const bankDetails =
+                document.getElementById("bankDetails");
+
+
+            function showMessage(message) {
+
+                paymentMessage.style.display = "block";
+
+                paymentMessage.textContent = message;
+
+            }
+            paystackBtn.addEventListener("click", function () {
+
+                bankDetails.style.display = "none";
+
+                showMessage(
+                    "💳 Paystack selected. Real Paystack checkout will be connected when your Paystack public key is added."
+                );
+
+                localStorage.setItem(
+                    "selectedPaymentMethod",
+                    "Paystack"
+                );
+
+            });
+            flutterwaveBtn.addEventListener("click", function () {
+
+                bankDetails.style.display = "none";
+
+                showMessage(
+                    "💳 Flutterwave selected. Real Flutterwave checkout will be connected when your Flutterwave public key is added."
+                );
+
+                localStorage.setItem(
+                    "selectedPaymentMethod",
+                    "Flutterwave"
+                );
+
+            });
+            bankTransferBtn.addEventListener("click", function () {
+
+                paymentMessage.style.display = "block";
+
+                paymentMessage.textContent =
+                    "🏦 Bank Transfer selected. Please use the account details below.";
+
+                bankDetails.style.display = "block";
+
+                localStorage.setItem(
+                    "selectedPaymentMethod",
+                    "Bank Transfer"
+                );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

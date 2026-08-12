@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Football Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(135deg,
+                    #0f172a,
+                    #1e3a8a,
+                    #16a34a);
+
+            color: white;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            width: 100%;
+
+            padding: 20px;
+
+            background:
+                rgba(0, 0, 0, 0.35);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+        }
+
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 18px;
+        }
+
+
+        .nav-links a {
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .nav-links a:hover {
+            color: #facc15;
+        }
+
+
+        /* =========================
+           LOGIN AREA
+        ========================= */
+
+        .login-container {
+
+            width: 90%;
+
+            max-width: 450px;
+
+            margin: auto;
+
+            padding: 20px 0;
+        }
+
+.login-card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.30);
+}
+
+
+        .login-title {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .login-title .icon {
+
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .login-title h1 {
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-title p {
+
+            opacity: 0.85;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            background: white;
+
+            color: #111827;
+        }
+
+
+        .form-group input:focus {
+
+            box-shadow:
+                0 0 0 3px rgba(250, 204, 21, 0.40);
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #facc15;
+
+            color: #111827;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .login-button:hover {
+
+            background: #22c55e;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        #loginMessage {
+
+            margin-top: 18px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+            min-height: 20px;
+        }
+
+
+        /* =========================
+           EXTRA LINKS
+        ========================= */
+
+        .login-links {
+
+            margin-top: 25px;
+
+            text-align: center;
+
+            line-height: 2;
+        }
+
+
+        .login-links a {
+
+            color: #facc15;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .login-links a:hover {
+
+            color: #22c55e;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 25px 15px;
+
+            background:
+                rgba(0, 0, 0, 0.30);
+
+            margin-top: auto;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+
+                justify-content: center;
+            }
+
+
+            .logo {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+
+            .nav-links {
+
+                justify-content: center;
+
+                gap: 12px;
+            }
+
+
+            .login-card {
+
+                padding: 25px 20px;
+            }
+
+
+            .login-title h1 {
+
+                font-size: 27px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            ⚽ Football Analyzer
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="./index.html">
+                Home
+            </a>
+
+            <a href="./register.html">
+                Register
+            </a>
+
+            <a href="./dashboard.html">
+                Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         LOGIN
+    ========================= -->
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+
+            <div class="login-title">
+
+                <div class="icon">
+                    🔐
+                </div>
+
+                <h1>
+                    Welcome Back
+                </h1>
+
+                <p>
+                    Login to your Football Analyzer account.
+                </p>
+
+            </div>
+
+
+
+            <form id="loginForm">
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                </div>
+
+
+
+                <button type="submit" class="login-button">
+
+                    Login
+
+                </button>
+
+
+                <div id="loginMessage"></div>
+
+
+            </form>
+
+
+
+            <div class="login-links">
+
+                <p>
+                    Don't have an account?
+                    <a href="./register.html">
+                        Create Account
+                    </a>
+                </p>
+
+                <p>
+                    <a href="./index.html">
+                        ← Back to Home
+                    </a>
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Football Analyzer.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         LOGIN JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+
+        loginForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document.getElementById("email")
+                        .value
+                        .trim();
+
+
+                const password =
+                    document.getElementById("password")
+                        .value;
+
+
+                const savedEmail =
+                    localStorage.getItem("userEmail");
+
+
+                const savedPassword =
+                    localStorage.getItem("userPassword");
+
+
+                if (!savedEmail || !savedPassword) {
+
+                    loginMessage.textContent =
+                        "No registered account found. Please register first.";
+
+                    loginMessage.style.color =
+                        "#facc15";
+
+                    return;
+                }
+
+
+                if (
+                    email === savedEmail &&
+                    password === savedPassword
+                ) {
+
+                    localStorage.setItem(
+                        "isLoggedIn",
+                        "true"
+                    );
+
+
+                    loginMessage.textContent =
+                        "Login successful. Opening Dashboard...";
+
+                    loginMessage.style.color =
+                        "#22c55e";
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "./dashboard.html";
+
+                        },
+                        700
+                    );
+
+                } else {
+
+                    loginMessage.textContent =
+                        "Incorrect email or password.";
+
+                    loginMessage.style.color =
+                        "#f87171";
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

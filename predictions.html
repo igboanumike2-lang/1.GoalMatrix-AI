@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Predictions - Football Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #07142f, #123c78, #087f5b);
+            color: white;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            background: #20d66b;
+            color: #07142f;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #dbeafe;
+            font-size: 17px;
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .prediction-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+        }
+
+        .prediction-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .match-date {
+            color: #9ff5bd;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .team-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .vs {
+            font-weight: bold;
+            color: #20d66b;
+            font-size: 18px;
+        }
+
+        .prediction-result {
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .prediction-result h3 {
+            color: #9ff5bd;
+            margin-bottom: 12px;
+        }
+
+        .prediction-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .prediction-row:last-child {
+            border-bottom: none;
+        }
+
+        .confidence {
+            color: #20d66b;
+            font-weight: bold;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #20d66b;
+            color: #07142f;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            background: #9ff5bd;
+            transform: scale(1.02);
+        }
+
+        .info-section {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .info-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .info-section p {
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.35);
+            color: #dbeafe;
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .teams {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            ⚽ Football
+            <span>Analyzer</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="matches.html">Matches</a>
+            <a href="live-matches.html">Live Matches</a>
+            <a href="fixtures.html">Fixtures</a>
+            <a href="results.html">Results</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="predictions.html" class="active">Predictions</a>
+            <a href="statistics.html">Statistics</a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <h1>⚡ Football Predictions</h1>
+
+            <p>
+                Explore match predictions, expected results,
+                confidence levels and important football insights.
+            </p>
+
+        </section>
+
+        <section class="prediction-grid">
+
+            <div class="prediction-card">
+
+                <div class="match-date">
+                    📅 Upcoming Match
+                </div>
+
+                <div class="teams">
+
+                    <div class="team">
+                        <div class="team-icon">⚽</div>
+                        <div class="team-name">Home Team</div>
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <div class="team">
+                        <div class="team-icon">⚽</div>
+                        <div class="team-name">Away Team</div>
+                    </div>
+
+                </div>
+
+                <div class="prediction-result">
+
+                    <h3>Prediction</h3>
+
+                    <div class="prediction-row">
+                        <span>Expected Result</span>
+                        <strong>Home Win</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Expected Score</span>
+                        <strong>2 - 1</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Both Teams Score</span>
+                        <strong>Yes</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Confidence</span>
+                        <span class="confidence">78%</span>
+                    </div>
+
+                </div>
+
+                <button class="analyze-btn" onclick="window.location.href='analysis.html'">
+                    View Full Analysis
+                </button>
+
+            </div>
+
+            <div class="prediction-card">
+
+                <div class="match-date">
+                    📅 Upcoming Match
+                </div>
+
+                <div class="teams">
+
+                    <div class="team">
+                        <div class="team-icon">🔵</div>
+                        <div class="team-name">Team Alpha</div>
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <div class="team">
+                        <div class="team-icon">🟢</div>
+                        <div class="team-name">Team Beta</div>
+                    </div>
+
+                </div>
+
+                <div class="prediction-result">
+
+                    <h3>Prediction</h3>
+
+                    <div class="prediction-row">
+                        <span>Expected Result</span>
+                        <strong>Draw</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Expected Score</span>
+                        <strong>1 - 1</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Both Teams Score</span>
+                        <strong>Yes</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Confidence</span>
+                        <span class="confidence">71%</span>
+                    </div>
+
+                </div>
+
+                <button class="analyze-btn" onclick="window.location.href='analysis.html'">
+                    View Full Analysis
+                </button>
+
+            </div>
+
+            <div class="prediction-card">
+
+                <div class="match-date">
+                    📅 Upcoming Match
+                </div>
+
+                <div class="teams">
+
+                    <div class="team">
+                        <div class="team-icon">🔴</div>
+                        <div class="team-name">Team Red</div>
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <div class="team">
+                        <div class="team-icon">🟡</div>
+                        <div class="team-name">Team Gold</div>
+                    </div>
+
+                </div>
+
+                <div class="prediction-result">
+
+                    <h3>Prediction</h3>
+
+                    <div class="prediction-row">
+                        <span>Expected Result</span>
+                        <strong>Away Win</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Expected Score</span>
+                        <strong>1 - 2</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Both Teams Score</span>
+                        <strong>Yes</strong>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Confidence</span>
+                        <span class="confidence">74%</span>
+                    </div>
+
+                </div>
+
+                <button class="analyze-btn" onclick="window.location.href='analysis.html'">
+                    View Full Analysis
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="info-section">
+
+            <h2>📊 How Our Predictions Work</h2>
+
+            <p>
+                Predictions are designed to help users review football
+                information such as team form, previous results, goals,
+                statistics and match performance before making their own
+                decisions.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © 2026 Football Analyzer. All rights reserved.
+        </p>
+
+        <p>
+            Analyze • Compare • Understand
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Results - Football Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            color: white;
+            background: linear-gradient(135deg, #07142f, #123c78, #087f5b);
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 9px 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            background: #20d66b;
+            color: #07142f;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #dbeafe;
+            font-size: 17px;
+        }
+
+        .filter-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .filter-card h2 {
+            color: #9ff5bd;
+            margin-bottom: 18px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+            font-size: 15px;
+        }
+
+        select option {
+            color: black;
+        }
+
+        .filter-btn {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #20d66b;
+            color: #07142f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .results {
+            display: grid;
+            gap: 18px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+        }
+
+        .result-date {
+            text-align: center;
+            color: #9ff5bd;
+            font-size: 14px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .match {
+            display: grid;
+            grid-template-columns: 1fr 130px 1fr;
+            align-items: center;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .team {
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .team-icon {
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .team-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #9ff5bd;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(32, 214, 107, 0.15);
+            color: #9ff5bd;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .detail {
+            text-align: center;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+
+        .detail strong {
+            display: block;
+            color: #9ff5bd;
+            margin-bottom: 4px;
+        }
+
+        .detail span {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 13px 25px;
+            background: #20d66b;
+            color: #07142f;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.35);
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+
+        @media (max-width: 700px) {
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .match {
+                grid-template-columns: 1fr;
+            }
+
+            .score {
+                order: 2;
+            }
+
+            .match-details {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            ⚽ Football Analyzer
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="matches.html">Matches</a>
+            <a href="live-matches.html">Live Matches</a>
+            <a href="fixtures.html">Fixtures</a>
+            <a href="results.html" class="active">Results</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="predictions.html">Predictions</a>
+            <a href="statistics.html">Statistics</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <h1>🏆 Match Results</h1>
+
+            <p>
+                View completed football matches
+                and their final scores.
+            </p>
+
+        </section>
+
+        <section class="filter-card">
+
+            <h2>🔎 Find Results</h2>
+
+            <div class="filters">
+
+                <div class="filter-group">
+
+                    <label for="league">
+                        League
+                    </label>
+
+                    <select id="league">
+
+                        <option value="all">
+                            All Leagues
+                        </option>
+
+                        <option>
+                            Premier League
+                        </option>
+
+                        <option>
+                            La Liga
+                        </option>
+
+                        <option>
+                            Serie A
+                        </option>
+
+                        <option>
+                            Bundesliga
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <select id="date">
+
+                        <option value="all">
+                            All Dates
+                        </option>
+
+                        <option>
+                            Today
+                        </option>
+
+                        <option>
+                            Yesterday
+                        </option>
+
+                        <option>
+                            This Week
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button class="filter-btn" id="filterBtn">
+                    Apply Filter
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="results">
+
+            <div class="result-card">
+
+                <div class="result-date">
+                    Premier League • Final
+                </div>
+
+                <div class="match">
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            🔵
+                        </div>
+
+                        <div class="team-name">
+                            Manchester City
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="score">
+                            3 - 1
+                        </div>
+
+                        <span class="status">
+                            FULL TIME
+                        </span>
+
+                    </div>
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            🔴
+                        </div>
+
+                        <div class="team-name">
+                            Arsenal
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match-details">
+
+                    <div class="detail">
+                        <strong>Possession</strong>
+                        <span>58% - 42%</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Shots</strong>
+                        <span>14 - 9</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Match Rating</strong>
+                        <span>8.4 - 7.2</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="result-card">
+
+                <div class="result-date">
+                    La Liga • Final
+                </div>
+
+                <div class="match">
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            ⚪
+                        </div>
+
+                        <div class="team-name">
+                            Real Madrid
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="score">
+                            2 - 0
+                        </div>
+
+                        <span class="status">
+                            FULL TIME
+                        </span>
+
+                    </div>
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            🔴
+                        </div>
+
+                        <div class="team-name">
+                            Sevilla
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match-details">
+
+                    <div class="detail">
+                        <strong>Possession</strong>
+                        <span>61% - 39%</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Shots</strong>
+                        <span>16 - 7</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Match Rating</strong>
+                        <span>8.1 - 6.5</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="result-card">
+
+                <div class="result-date">
+                    Serie A • Final
+                </div>
+
+                <div class="match">
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            🔵
+                        </div>
+
+                        <div class="team-name">
+                            Inter Milan
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="score">
+                            1 - 1
+                        </div>
+
+                        <span class="status">
+                            DRAW
+                        </span>
+
+                    </div>
+
+                    <div class="team">
+
+                        <div class="team-icon">
+                            🔴
+                        </div>
+
+                        <div class="team-name">
+                            AC Milan
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="match-details">
+
+                    <div class="detail">
+                        <strong>Possession</strong>
+                        <span>52% - 48%</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Shots</strong>
+                        <span>11 - 10</span>
+                    </div>
+
+                    <div class="detail">
+                        <strong>Match Rating</strong>
+                        <span>7.4 - 7.3</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <a href="dashboard.html" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © 2026 Football Analyzer. All rights reserved.
+        </p>
+
+        <p>
+            Analyze • Compare • Understand
+        </p>
+
+    </footer>
+
+    <script>
+
+        const filterBtn =
+            document.getElementById("filterBtn");
+
+        filterBtn.addEventListener("click", function () {
+
+            alert(
+                "Results filter is ready. Live data can be connected later."
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    ```
+    <title>GoalMatrix AI - Fixtures</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+       GOALMATRIX AI - FIXTURES PAGE
+    ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #16a34a);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ================================
+       HEADER
+    ================================= */
+
+        .main-header {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(15, 23, 42, 0.98);
+            color: white;
+        }
+
+        .logo h1 {
+            margin: 0 0 15px;
+            color: white;
+            font-size: 25px;
+        }
+
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #1e3a8a;
+            transition: 0.2s;
+        }
+
+        .main-nav a:hover {
+            background: #16a34a;
+        }
+
+        /* ================================
+       PAGE HEADER
+    ================================= */
+
+        .page-header {
+            text-align: center;
+            padding: 35px 20px 20px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 10px;
+            color: white;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        /* ================================
+       FIXTURES SECTION
+    ================================= */
+
+        .fixtures-section {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        #loading {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .fixtures-count {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        .fixtures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* ================================
+       FIXTURE CARD
+    ================================= */
+
+        .fixture-card {
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, border-color 0.2s;
+            overflow: hidden;
+        }
+
+        .fixture-card:hover {
+            transform: translateY(-3px);
+            border-color: #2563eb;
+        }
+
+        /* ================================
+       LEAGUE
+    ================================= */
+
+        .league {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            color: #93c5fd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            min-height: 35px;
+        }
+
+        .league-logo {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .league-name {
+            line-height: 1.3;
+        }
+
+        /* ================================
+       DATE AND TIME
+    ================================= */
+
+        .match-date {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        /* ================================
+       TEAMS
+    ================================= */
+
+        .teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .team {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .team img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .team span {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        /* ================================
+       SCORE
+    ================================= */
+
+        .score-area {
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .score {
+            color: #22c55e;
+            font-size: 21px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .vs {
+            color: #facc15;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* ================================
+       STATUS
+    ================================= */
+
+        .match-status {
+            text-align: center;
+            color: #cbd5e1;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .status-live {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .status-finished {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .status-postponed {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+
+        .status-upcoming {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        /* ================================
+       ANALYSIS BUTTON
+    ================================= */
+
+        .analysis-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .analysis-btn:hover {
+            background: #16a34a;
+        }
+
+        /* ================================
+       ERROR
+    ================================= */
+
+        .error-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: #7f1d1d;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        /* ================================
+       FOOTER
+    ================================= */
+
+        footer {
+            margin-top: 40px;
+            padding: 30px 20px;
+            text-align: center;
+            background: #020617;
+            color: #cbd5e1;
+        }
+
+        footer h3 {
+            color: white;
+        }
+
+        /* ================================
+       MOBILE
+    ================================= */
+
+        @media (max-width: 600px) {
+
+            .main-nav {
+                flex-direction: column;
+            }
+
+            .main-nav a {
+                text-align: center;
+            }
+
+            .fixtures-section {
+                padding: 15px;
+            }
+
+            .fixtures-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fixture-card {
+                padding: 16px;
+            }
+
+            .team img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .team span {
+                font-size: 13px;
+            }
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    ```
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <div class="logo">
+            <h1>⚽ GoalMatrix AI</h1>
+        </div>
+
+        <nav class="main-nav">
+
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="matches.html">Matches</a>
+            <a href="live-matches.html">Live Matches</a>
+            <a href="fixtures.html">Fixtures</a>
+            <a href="results.html">Results</a>
+            <a href="predictions.html">Predictions</a>
+            <a href="statistics.html">Statistics</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <h1>📅 Today's Football Fixtures</h1>
+
+        <p>
+            Live, upcoming and finished matches powered by GoalMatrix AI
+        </p>
+
+    </section>
+
+
+    <!-- FIXTURES -->
+
+    <section class="fixtures-section">
+
+        <div id="loading">
+            Loading today's matches...
+        </div>
+
+        <div id="fixturesCount" class="fixtures-count"></div>
+
+        <div id="fixturesContainer" class="fixtures-grid"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>⚽ GoalMatrix AI</h3>
+
+        <p>
+            Football analysis, matches, predictions
+            and statistics in one platform.
+        </p>
+
+        <p>
+            © 2026 GoalMatrix AI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* =========================================
+           LOAD FIXTURES
+        ========================================= */
+
+        async function loadFixtures() {
+
+            const container =
+                document.getElementById("fixturesContainer");
+
+            const loading =
+                document.getElementById("loading");
+
+            const fixturesCount =
+                document.getElementById("fixturesCount");
+
+            try {
+
+                const response =
+                    await fetch("http://localhost:3000/api/fixtures");
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Server returned HTTP " + response.status
+                    );
+                }
+
+                const data =
+                    await response.json();
+
+                loading.style.display = "none";
+
+                if (
+                    !data.success ||
+                    !Array.isArray(data.fixtures) ||
+                    data.fixtures.length === 0
+                ) {
+
+                    container.innerHTML =
+                        "<p style='text-align:center; grid-column:1/-1;'>No fixtures found today.</p>";
+
+                    return;
+                }
+
+
+                /* =========================================
+                   SHOW FIXTURE COUNT
+                ========================================= */
+
+                fixturesCount.textContent =
+                    `${data.fixtures.length} fixtures found today`;
+
+
+                /* =========================================
+                   CLEAR OLD FIXTURES
+                ========================================= */
+
+                container.innerHTML = "";
+
+
+                /* =========================================
+                   CREATE EACH FIXTURE CARD
+                ========================================= */
+
+                data.fixtures.forEach(match => {
+
+                    const fixture =
+                        match.fixture || {};
+
+                    const league =
+                        match.league || {};
+
+                    const teams =
+                        match.teams || {};
+
+                    const home =
+                        teams.home || {};
+
+                    const away =
+                        teams.away || {};
+
+                    const goals =
+                        match.goals || {};
+
+                    const status =
+                        fixture.status || {};
+
+                    const statusCode =
+                        status.short || "";
+
+                    const statusLong =
+                        status.long || "Unknown";
+
+
+                    /* =========================================
+                       FORMAT DATE AND TIME
+                    ========================================= */
+
+                    let matchDate = "Date unavailable";
+
+                    if (fixture.date) {
+
+                        const date =
+                            new Date(fixture.date);
+
+                        matchDate =
+                            date.toLocaleString(
+                                undefined,
+                                {
+                                    dateStyle: "medium",
+                                    timeStyle: "short"
+                                }
+                            );
+                    }
+
+
+                    /* =========================================
+                       SCORE
+                    ========================================= */
+
+                    let scoreHTML = "";
+
+                    if (statusCode === "FT") {
+
+                        scoreHTML = `
+                        <div class="score">
+                            ${goals.home ?? "-"} - ${goals.away ?? "-"}
+                        </div>
+                    `;
+
+                    } else if (
+                        statusCode === "1H" ||
+                        statusCode === "2H" ||
+                        statusCode === "ET" ||
+                        statusCode === "P"
+                    ) {
+
+                        scoreHTML = `
+                        <div class="score">
+                            ${goals.home ?? 0} - ${goals.away ?? 0}
+                        </div>
+                    `;
+
+                    } else {
+
+                        scoreHTML = `
+                        <div class="vs">
+                            VS
+                        </div>
+                    `;
+                    }
+
+
+                    /* =========================================
+                       STATUS CLASS
+                    ========================================= */
+
+                    let statusClass =
+                        "status-upcoming";
+
+                    if (
+                        statusCode === "1H" ||
+                        statusCode === "2H" ||
+                        statusCode === "ET" ||
+                        statusCode === "P"
+                    ) {
+
+                        statusClass =
+                            "status-live";
+
+                    } else if (statusCode === "FT") {
+
+                        statusClass =
+                            "status-finished";
+
+                    } else if (
+                        statusCode === "PST" ||
+                        statusCode === "CANC" ||
+                        statusCode === "ABD"
+                    ) {
+
+                        statusClass =
+                            "status-postponed";
+                    }
+
+
+                    /* =========================================
+                       LOGOS
+                    ========================================= */
+
+                    const homeLogo =
+                        home.logo || "";
+
+                    const awayLogo =
+                        away.logo || "";
+
+                    const leagueLogo =
+                        league.logo || "";
+
+
+                    /* =========================================
+                       CREATE CARD
+                    ========================================= */
+
+                    const card =
+                        document.createElement("div");
+
+                    card.className =
+                        "fixture-card";
+
+
+                    card.innerHTML = `
+
+                    <div class="league">
+
+                        ${leagueLogo
+                            ? `
+                                <img
+                                    class="league-logo"
+                                    src="${leagueLogo}"
+                                    alt="${league.name || "League"}"
+                                    onerror="this.style.display='none';"
+                                >
+                              `
+                            : ""
+                        }
+
+                        <span class="league-name">
+                            ${league.name || "Unknown League"}
+                            ${league.country ? ` - ${league.country}` : ""}
+                        </span>
+
+                    </div>
+
+
+                    <div class="match-date">
+
+                        🕐 ${matchDate}
+
+                    </div>
+
+
+                    <div class="teams">
+
+
+                        <div class="team">
+
+                            ${homeLogo
+                            ? `
+                                    <img
+                                        src="${homeLogo}"
+                                        alt="${home.name || "Home Team"}"
+                                        onerror="this.style.display='none';"
+                                    >
+                                  `
+                            : ""
+                        }
+
+                            <span>
+                                ${home.name || "Home Team"}
+                            </span>
+
+                        </div>
+
+
+                        <div class="score-area">
+
+                            ${scoreHTML}
+
+                        </div>
+
+
+                        <div class="team">
+
+                            ${awayLogo
+                            ? `
+                                    <img
+                                        src="${awayLogo}"
+                                        alt="${away.name || "Away Team"}"
+                                        onerror="this.style.display='none';"
+                                    >
+                                  `
+                            : ""
+                        }
+
+                            <span>
+                                ${away.name || "Away Team"}
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="match-status ${statusClass}">
+
+                        ${statusLong}
+
+                        ${status.elapsed != null
+                            ? ` • ${status.elapsed}'`
+                            : ""
+                        }
+
+                    </div>
+
+
+                    <button
+                        class="analysis-btn"
+                        onclick="viewAnalysis(${fixture.id})"
+                    >
+
+                        🔍 View Analysis
+
+                    </button>
+
+                `;
+
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Fixture loading error:",
+                    error
+                );
+
+                loading.style.display = "none";
+
+                fixturesCount.textContent = "";
+
+                container.innerHTML = `
+
+                <div class="error-message">
+
+                    ❌ Cannot connect to the football server.
+
+                    <br><br>
+
+                    Please make sure the GoalMatrix AI
+                    server is running.
+
+                    <br><br>
+
+                    Error:
+                    ${error.message}
+
+                </div>
+
+            `;
+
+            }
+
+        }
+
+
+        /* =========================================
+           VIEW ANALYSIS
+        ========================================= */
+
+        function viewAnalysis(fixtureId) {
+
+            if (!fixtureId) {
+
+                alert(
+                    "This fixture does not have a valid ID."
+                );
+
+                return;
+            }
+
+            window.location.href =
+                `analysis.html?fixture=${fixtureId}`;
+
+        }
+
+
+        /* =========================================
+           START
+        ========================================= */
+
+        loadFixtures();
+
+    </script>
+    ```
+
+</body>
+
+</html>

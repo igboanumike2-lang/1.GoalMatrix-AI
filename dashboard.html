@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Football Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(0, 110, 255, 0.18), transparent 35%),
+                radial-gradient(circle at bottom left, rgba(0, 180, 90, 0.15), transparent 35%),
+                #020b14;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           MAIN LAYOUT
+        ========================== */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+            width: 245px;
+            background: #030b14;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 22px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #00d66b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .logo-text {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: #00d66b;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #c8d1d9;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 214, 107, 0.12);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg,
+                    rgba(0, 214, 107, 0.30),
+                    rgba(0, 214, 107, 0.08));
+            color: #00ed76;
+            border-left: 3px solid #00ed76;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .premium-box {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(145deg,
+                    rgba(0, 214, 107, 0.13),
+                    rgba(0, 100, 255, 0.08));
+            border: 1px solid rgba(0, 214, 107, 0.25);
+            text-align: center;
+        }
+
+        .premium-box h3 {
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .premium-box p {
+            color: #9caab5;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .premium-btn {
+            display: block;
+            text-decoration: none;
+            background: #00b95c;
+            color: white;
+            padding: 10px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main-content {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            min-height: 100vh;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================== */
+
+        .topbar {
+            height: 75px;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(2, 11, 20, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .search-box {
+            width: 430px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 17px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #071520;
+            color: white;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #00c968;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            font-size: 22px;
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d66b, #007bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-name {
+            font-weight: bold;
+        }
+
+        .premium-text {
+            color: #00dc70;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           CONTENT
+        ========================== */
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #9ba9b5;
+            font-size: 15px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg,
+                    #071722,
+                    #041019);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: rgba(0, 214, 107, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            color: #8f9da8;
+            font-size: 13px;
+            font-weight: normal;
+            margin-bottom: 7px;
+        }
+
+        .stat-card strong {
+            font-size: 27px;
+        }
+
+        .green {
+            color: #00dc70;
+        }
+
+        .blue {
+            color: #4da3ff;
+        }
+
+        .yellow {
+            color: #ffd34d;
+        }
+
+        /* =========================
+           DASHBOARD GRID
+        ========================== */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+        .panel {
+            background: linear-gradient(145deg,
+                    #071722,
+                    #041019);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            font-size: 19px;
+        }
+
+        .view-all {
+            color: #00dc70;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* =========================
+           QUICK ACTIONS
+        ========================== */
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .action {
+            text-decoration: none;
+            color: white;
+            background: #091c29;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 17px;
+            border-radius: 10px;
+            transition: 0.25s;
+        }
+
+        .action:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 214, 107, 0.45);
+            background: #0b2534;
+        }
+
+        .action-icon {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .action strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .action small {
+            color: #8f9da8;
+        }
+
+        /* =========================
+           MATCHES
+        ========================== */
+
+        .match {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .match:last-child {
+            border-bottom: none;
+        }
+
+        .team {
+            font-weight: bold;
+        }
+
+        .time {
+            color: #00dc70;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 75px;
+            }
+
+            .logo-text,
+            .nav-link span:not(.nav-icon),
+            .premium-box {
+                display: none;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .nav-link {
+                justify-content: center;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+            }
+
+            .topbar {
+                padding: 12px 15px;
+            }
+
+            .search-box {
+                width: 45%;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .user-name,
+            .premium-text {
+                display: none;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">⚽</div>
+
+                <div class="logo-text">
+                    FOOTBALL<br>
+                    <span>ANALYZER</span>
+                </div>
+            </div>
+
+            <a href="dashboard.html" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="live-matches.html" class="nav-link">
+                <span class="nav-icon">◉</span>
+                <span>Live Matches</span>
+            </a>
+
+            <a href="fixtures.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Fixtures</span>
+            </a>
+
+            <a href="results.html" class="nav-link">
+                <span class="nav-icon">🏆</span>
+                <span>Results</span>
+            </a>
+
+            <a href="leagues.html" class="nav-link">
+                <span class="nav-icon">🛡</span>
+                <span>Leagues</span>
+            </a>
+
+            <a href="predictions.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Predictions</span>
+            </a>
+
+            <a href="statistics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Statistics</span>
+            </a>
+
+            <a href="teams.html" class="nav-link">
+                <span class="nav-icon">♟</span>
+                <span>Teams</span>
+            </a>
+
+            <a href="players.html" class="nav-link">
+                <span class="nav-icon">👤</span>
+                <span>Players</span>
+            </a>
+
+            <a href="news.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>News</span>
+            </a>
+
+            <a href="tips.html" class="nav-link">
+                <span class="nav-icon">☆</span>
+                <span>Tips</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="login.html" class="nav-link">
+                <span class="nav-icon">⇥</span>
+                <span>Logout</span>
+            </a>
+
+            <div class="premium-box">
+                <h3>👑 GO PREMIUM</h3>
+                <p>Unlock advanced football analysis and predictions.</p>
+
+                <a href="vip.html" class="premium-btn">
+                    Upgrade Now
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search for teams, leagues, players...">
+                </div>
+
+                <div class="user-area">
+
+                    <div class="notification">
+                        🔔
+                    </div>
+
+                    <div class="user">
+
+                        <div class="avatar">
+                            👤
+                        </div>
+
+                        <div>
+                            <div class="user-name">
+                                Football User
+                            </div>
+
+                            <div class="premium-text">
+                                Premium
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT -->
+
+            <section class="content">
+
+                <div class="welcome">
+
+                    <h1>Welcome to Football Analyzer ⚽</h1>
+
+                    <p>
+                        Analyze matches, explore team statistics,
+                        view fixtures and discover football predictions.
+                    </p>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ⚽
+                        </div>
+
+                        <h3>Matches Analyzed</h3>
+
+                        <strong>1,248</strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+
+                        <h3>Today's Fixtures</h3>
+
+                        <strong class="blue">48</strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🎯
+                        </div>
+
+                        <h3>Predictions</h3>
+
+                        <strong class="green">86%</strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🏆
+                        </div>
+
+                        <h3>Leagues Covered</h3>
+
+                        <strong class="yellow">54</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD PANELS -->
+
+                <div class="dashboard-grid">
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>Quick Actions</h2>
+
+                        </div>
+
+                        <div class="actions">
+
+                            <a href="fixtures.html" class="action">
+
+                                <div class="action-icon">
+                                    📅
+                                </div>
+
+                                <strong>Fixtures</strong>
+
+                                <small>
+                                    View upcoming matches
+                                </small>
+
+                            </a>
+
+
+                            <a href="live-matches.html" class="action">
+
+                                <div class="action-icon">
+                                    🔴
+                                </div>
+
+                                <strong>Live Matches</strong>
+
+                                <small>
+                                    Follow matches live
+                                </small>
+
+                            </a>
+
+
+                            <a href="predictions.html" class="action">
+
+                                <div class="action-icon">
+                                    🎯
+                                </div>
+
+                                <strong>Predictions</strong>
+
+                                <small>
+                                    Explore match predictions
+                                </small>
+
+                            </a>
+
+
+                            <a href="statistics.html" class="action">
+
+                                <div class="action-icon">
+                                    📊
+                                </div>
+
+                                <strong>Statistics</strong>
+
+                                <small>
+                                    Analyze team statistics
+                                </small>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UPCOMING MATCHES -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h2>Upcoming Matches</h2>
+
+                            <a href="fixtures.html" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="match">
+
+                            <div class="team">
+                                Manchester United
+                            </div>
+
+                            <div class="time">
+                                15:00
+                            </div>
+
+                        </div>
+
+
+                        <div class="match">
+
+                            <div class="team">
+                                Chelsea
+                            </div>
+
+                            <div class="time">
+                                17:30
+                            </div>
+
+                        </div>
+
+
+                        <div class="match">
+
+                            <div class="team">
+                                Real Madrid
+                            </div>
+
+                            <div class="time">
+                                19:45
+                            </div>
+
+                        </div>
+
+
+                        <div class="match">
+
+                            <div class="team">
+                                Barcelona
+                            </div>
+
+                            <div class="time">
+                                20:00
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

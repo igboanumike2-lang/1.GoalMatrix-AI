@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News - Football Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffffff;
+
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #064e3b,
+                    #0f172a);
+        }
+
+        .header {
+            padding: 25px 20px;
+            text-align: center;
+            background: rgba(2, 6, 23, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, #2563eb, #16a34a);
+            transition: 0.25s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,
+                    minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            padding: 25px;
+            border-radius: 18px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+
+            transition: 0.25s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .news-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .news-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .news-date {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.25);
+            color: #bfdbfe;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>📰 Football News</h1>
+        <p>Latest football stories and updates</p>
+    </header>
+
+    <main class="container">
+
+        <a href="dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <div class="news-grid">
+
+            <article class="news-card">
+                <div class="news-icon">⚽</div>
+                <h3>Match Updates</h3>
+                <p>
+                    Stay informed about important football matches,
+                    results and major events.
+                </p>
+                <span class="news-date">Football Updates</span>
+            </article>
+
+            <article class="news-card">
+                <div class="news-icon">🏆</div>
+                <h3>League News</h3>
+                <p>
+                    Follow the latest developments from major football
+                    leagues around the world.
+                </p>
+                <span class="news-date">League News</span>
+            </article>
+
+            <article class="news-card">
+                <div class="news-icon">👥</div>
+                <h3>Team News</h3>
+                <p>
+                    Get updates about teams, squad changes, fixtures
+                    and important football developments.
+                </p>
+                <span class="news-date">Team Updates</span>
+            </article>
+
+            <article class="news-card">
+                <div class="news-icon">⭐</div>
+                <h3>Player News</h3>
+                <p>
+                    Follow player performances, transfers and other
+                    important football stories.
+                </p>
+                <span class="news-date">Player Updates</span>
+            </article>
+
+            <article class="news-card">
+                <div class="news-icon">🌍</div>
+                <h3>International Football</h3>
+                <p>
+                    Explore football news from countries and competitions
+                    around the world.
+                </p>
+                <span class="news-date">International</span>
+            </article>
+
+            <article class="news-card">
+                <div class="news-icon">📊</div>
+                <h3>Football Statistics</h3>
+                <p>
+                    Discover important statistics, performances and
+                    football analysis.
+                </p>
+                <span class="news-date">Statistics</span>
+            </article>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Matches | GoalMatrix AI</title>
+
+    <style>
+        /* ================================
+           GLOBAL
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+
+            background:
+                linear-gradient(135deg,
+                    #020617,
+                    #0f172a,
+                    #172554);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* ================================
+           HEADER
+        ================================= */
+
+        .main-header {
+            width: 100%;
+            padding: 18px 5%;
+
+            background:
+                rgba(2, 6, 23, 0.97);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .main-nav a {
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: #22c55e;
+        }
+
+
+        /* ================================
+           MAIN
+        ================================= */
+
+        .live-matches-container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 45px auto;
+        }
+
+
+        /* ================================
+           HEADER SECTION
+        ================================= */
+
+        .live-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .live-header h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+
+            background:
+                linear-gradient(90deg,
+                    #ef4444,
+                    #f97316,
+                    #22c55e);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .live-header p {
+            color: #94a3b8;
+        }
+
+
+        /* ================================
+           LIVE SUMMARY
+        ================================= */
+
+        .live-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background:
+                rgba(15, 23, 42, 0.9);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .summary-card span {
+            display: block;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card strong {
+            font-size: 26px;
+            color: #22c55e;
+        }
+
+
+        /* ================================
+           MATCH GRID
+        ================================= */
+
+        .live-match-list {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        /* ================================
+           MATCH CARD
+        ================================= */
+
+        .live-match-card {
+            background:
+                rgba(15, 23, 42, 0.94);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 18px;
+
+            padding: 24px;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .live-match-card:hover {
+            transform: translateY(-6px);
+
+            border-color:
+                rgba(34, 197, 94, 0.4);
+        }
+
+
+        /* ================================
+           LIVE BADGE
+        ================================= */
+
+        .match-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(239, 68, 68, 0.12);
+
+            border:
+                1px solid rgba(239, 68, 68, 0.25);
+
+            color: #f87171;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            margin-bottom: 18px;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+
+            background: #ef4444;
+
+            box-shadow:
+                0 0 10px #ef4444;
+
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.75);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        /* ================================
+           LEAGUE
+        ================================= */
+
+        .league-name {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+
+        /* ================================
+           TEAMS
+        ================================= */
+
+        .live-match-card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+
+        .score {
+            display: grid;
+
+            grid-template-columns:
+                1fr auto 1fr;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 10px;
+        }
+
+        .score span {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .score strong {
+            color: #22c55e;
+            font-size: 28px;
+            white-space: nowrap;
+        }
+
+
+        .match-minute {
+            text-align: center;
+
+            color: #f87171;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================================
+           PREDICTION
+        ================================= */
+
+        .prediction-section {
+            border-top:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            padding-top: 18px;
+
+            margin-top: 10px;
+        }
+
+        .prediction-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .prediction-row {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 9px;
+
+            font-size: 13px;
+        }
+
+        .prediction-row span:first-child {
+            color: #cbd5e1;
+        }
+
+        .prediction-row span:last-child {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+
+        /* ================================
+           CONFIDENCE
+        ================================= */
+
+        .confidence {
+            margin-top: 15px;
+        }
+
+        .confidence-label {
+            display: flex;
+            justify-content: space-between;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 7px;
+
+            background: #1e293b;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #16a34a,
+                    #22c55e);
+
+            border-radius: 10px;
+        }
+
+
+        /* ================================
+           ANALYZE BUTTON
+        ================================= */
+
+        .action-btn {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(135deg,
+                    #2563eb,
+                    #1d4ed8);
+
+            color: #ffffff;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+
+        /* ================================
+           CONTROLS
+        ================================= */
+
+        .live-controls {
+            text-align: center;
+
+            margin-top: 35px;
+        }
+
+        .primary-btn {
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 14px 25px;
+
+            background:
+                linear-gradient(135deg,
+                    #16a34a,
+                    #22c55e);
+
+            color: #ffffff;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        #refreshMessage {
+            margin-top: 15px;
+            color: #22c55e;
+            min-height: 20px;
+        }
+
+
+        /* ================================
+           FOOTER
+        ================================= */
+
+        .main-footer {
+            margin-top: 60px;
+
+            padding: 40px 20px;
+
+            text-align: center;
+
+            background: #020617;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            color: #94a3b8;
+        }
+
+        .main-footer h3 {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .main-footer p {
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+
+        /* ================================
+           TABLET
+        ================================= */
+
+        @media (max-width: 950px) {
+
+            .main-header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .live-match-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            .live-matches-container {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .live-header h2 {
+                font-size: 28px;
+            }
+
+            .main-nav {
+                gap: 10px;
+            }
+
+            .main-nav a {
+                font-size: 12px;
+            }
+
+            .live-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .live-match-list {
+                grid-template-columns: 1fr;
+            }
+
+            .live-match-card {
+                padding: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================
+         HEADER
+    ================================= -->
+
+    <header class="main-header">
+
+        <div class="logo">
+            <h1>⚽ GoalMatrix AI</h1>
+        </div>
+
+
+        <nav class="main-nav">
+
+            <a href="index.html">Home</a>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="matches.html">Matches</a>
+
+            <a href="live-matches.html">
+                Live Matches
+            </a>
+
+            <a href="fixtures.html">Fixtures</a>
+
+            <a href="results.html">Results</a>
+
+            <a href="analysis.html">Analysis</a>
+
+            <a href="predictions.html">
+                Predictions
+            </a>
+
+            <a href="statistics.html">
+                Statistics
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================================
+         MAIN
+    ================================= -->
+
+    <main class="live-matches-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="live-header">
+
+            <h2>
+                🔴 Live Football Matches
+            </h2>
+
+            <p>
+                Follow live scores, match status
+                and prediction information.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================================
+             SUMMARY
+        ================================= -->
+
+        <section class="live-summary">
+
+
+            <div class="summary-card">
+
+                <span>
+                    Live Matches
+                </span>
+
+                <strong>
+                    12
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Matches With Predictions
+                </span>
+
+                <strong>
+                    12
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Average Confidence
+                </span>
+
+                <strong>
+                    72%
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================
+             LIVE MATCHES
+        ================================= -->
+
+        <section class="live-match-list">
+
+
+            <!-- MATCH 1 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Premier League
+                </div>
+
+                <h3>
+                    Arsenal vs Chelsea
+                </h3>
+
+                <div class="score">
+
+                    <span>Arsenal</span>
+
+                    <strong>1 - 0</strong>
+
+                    <span>Chelsea</span>
+
+                </div>
+
+                <p class="match-minute">
+                    35' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>54%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>27%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>19%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>78%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:78%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 2 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Premier League
+                </div>
+
+                <h3>
+                    Liverpool vs Tottenham
+                </h3>
+
+                <div class="score">
+
+                    <span>Liverpool</span>
+
+                    <strong>2 - 1</strong>
+
+                    <span>Tottenham</span>
+
+                </div>
+
+                <p class="match-minute">
+                    52' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>63%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>21%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>16%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>82%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:82%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 3 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    La Liga
+                </div>
+
+                <h3>
+                    Barcelona vs Real Madrid
+                </h3>
+
+                <div class="score">
+
+                    <span>Barcelona</span>
+
+                    <strong>1 - 1</strong>
+
+                    <span>Real Madrid</span>
+
+                </div>
+
+                <p class="match-minute">
+                    61' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>39%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>31%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>30%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>70%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:70%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 4 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Bundesliga
+                </div>
+
+                <h3>
+                    Bayern Munich vs Dortmund
+                </h3>
+
+                <div class="score">
+
+                    <span>Bayern</span>
+
+                    <strong>2 - 0</strong>
+
+                    <span>Dortmund</span>
+
+                </div>
+
+                <p class="match-minute">
+                    44' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>69%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>18%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>13%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>84%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:84%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 5 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Ligue 1
+                </div>
+
+                <h3>
+                    PSG vs Marseille
+                </h3>
+
+                <div class="score">
+
+                    <span>PSG</span>
+
+                    <strong>1 - 0</strong>
+
+                    <span>Marseille</span>
+
+                </div>
+
+                <p class="match-minute">
+                    58' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>71%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>18%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>11%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>86%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:86%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 6 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Serie A
+                </div>
+
+                <h3>
+                    Inter Milan vs AC Milan
+                </h3>
+
+                <div class="score">
+
+                    <span>Inter</span>
+
+                    <strong>0 - 0</strong>
+
+                    <span>AC Milan</span>
+
+                </div>
+
+                <p class="match-minute">
+                    29' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>46%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>30%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>24%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>73%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:73%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 7 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Premier League
+                </div>
+
+                <h3>
+                    Manchester City vs Manchester United
+                </h3>
+
+                <div class="score">
+
+                    <span>Man City</span>
+
+                    <strong>1 - 1</strong>
+
+                    <span>Man United</span>
+
+                </div>
+
+                <p class="match-minute">
+                    72' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>58%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>25%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>17%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>79%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:79%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 8 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    La Liga
+                </div>
+
+                <h3>
+                    Atletico Madrid vs Sevilla
+                </h3>
+
+                <div class="score">
+
+                    <span>Atletico</span>
+
+                    <strong>2 - 0</strong>
+
+                    <span>Sevilla</span>
+
+                </div>
+
+                <p class="match-minute">
+                    65' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>67%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>21%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>12%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>81%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:81%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 9 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Serie A
+                </div>
+
+                <h3>
+                    Juventus vs Napoli
+                </h3>
+
+                <div class="score">
+
+                    <span>Juventus</span>
+
+                    <strong>1 - 1</strong>
+
+                    <span>Napoli</span>
+
+                </div>
+
+                <p class="match-minute">
+                    76' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>42%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>34%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>24%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>71%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:71%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 10 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Primeira Liga
+                </div>
+
+                <h3>
+                    Benfica vs Porto
+                </h3>
+
+                <div class="score">
+
+                    <span>Benfica</span>
+
+                    <strong>0 - 1</strong>
+
+                    <span>Porto</span>
+
+                </div>
+
+                <p class="match-minute">
+                    49' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>31%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>29%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>40%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>74%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:74%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 11 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    Eredivisie
+                </div>
+
+                <h3>
+                    Ajax vs PSV
+                </h3>
+
+                <div class="score">
+
+                    <span>Ajax</span>
+
+                    <strong>2 - 1</strong>
+
+                    <span>PSV</span>
+
+                </div>
+
+                <p class="match-minute">
+                    68' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>55%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>23%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>22%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>76%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:76%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+
+            <!-- MATCH 12 -->
+
+            <div class="live-match-card">
+
+                <div class="match-status">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+
+                <div class="league-name">
+                    MLS
+                </div>
+
+                <h3>
+                    LA Galaxy vs Inter Miami
+                </h3>
+
+                <div class="score">
+
+                    <span>LA Galaxy</span>
+
+                    <strong>1 - 2</strong>
+
+                    <span>Inter Miami</span>
+
+                </div>
+
+                <p class="match-minute">
+                    57' LIVE
+                </p>
+
+                <div class="prediction-section">
+
+                    <div class="prediction-title">
+                        🤖 GoalMatrix Prediction
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Home Win</span>
+                        <span>25%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Draw</span>
+                        <span>26%</span>
+                    </div>
+
+                    <div class="prediction-row">
+                        <span>Away Win</span>
+                        <span>49%</span>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span>80%</span>
+                        </div>
+
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width:80%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <a href="analysis.html" class="action-btn">
+                    🔍 Analyze Match
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================
+             REFRESH
+        ================================= -->
+
+        <section class="live-controls">
+
+            <button id="refreshMatchesBtn" class="primary-btn">
+
+                🔄 Refresh Live Matches
+
+            </button>
+
+            <p id="refreshMessage"></p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer class="main-footer">
+
+        <h3>
+            ⚽ GoalMatrix AI
+        </h3>
+
+        <p>
+            Live football matches, analysis,
+            predictions and statistics.
+        </p>
+
+        <p class="copyright">
+            © 2026 GoalMatrix AI.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+        const refreshButton =
+            document.getElementById(
+                "refreshMatchesBtn"
+            );
+
+        const refreshMessage =
+            document.getElementById(
+                "refreshMessage"
+            );
+
+
+        refreshButton.addEventListener(
+            "click",
+            function () {
+
+                refreshButton.textContent =
+                    "⏳ Refreshing...";
+
+                refreshMessage.textContent =
+                    "Checking for the latest matches...";
+
+
+                setTimeout(function () {
+
+                    refreshButton.textContent =
+                        "🔄 Refresh Live Matches";
+
+                    refreshMessage.textContent =
+                        "✅ Match list refreshed.";
+
+                }, 1200);
+
+
+                setTimeout(function () {
+
+                    refreshMessage.textContent =
+                        "";
+
+                }, 3500);
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
